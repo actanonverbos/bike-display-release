@@ -6,6 +6,7 @@
 
 #include <SDL2/SDL.h>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -17,7 +18,7 @@ struct Options {
   int theme = -1, brightness = -1, rpmMax = -1, demo = -1;
   int background = -1;
   bool capture = false, deterministic = false, dashboard = false, settings = false;
-  bool hold = false, selfTest = false;
+  bool hold = false, selfTest = false, geometry = false;
   std::string output = "nova-simulator.ppm";
 };
 int integer(const char* text) {
@@ -47,6 +48,7 @@ Options parse(int argc, char** argv) {
     else if (a == "--settings") o.settings = true;
     else if (a == "--hold-startup") o.hold = true;
     else if (a == "--self-test") o.selfTest = o.deterministic = true;
+    else if (a == "--geometry") o.geometry = true;
     else if (a == "--screenshot") { o.capture = o.deterministic = true; if (++i >= argc) std::exit(2); o.output = argv[i]; }
     else if (a == "--deterministic") o.deterministic = true;
     else if (a == "--help") {
@@ -82,6 +84,22 @@ bool savePpm(const std::string& path) {
   }
   lv_draw_buf_destroy(shot);
   return out.good();
+}
+void geometry(lv_obj_t* object, int depth = 0) {
+  if (lv_obj_check_type(object, &lv_label_class)) {
+    lv_area_t area; lv_obj_get_coords(object, &area);
+    const char* text = lv_label_get_text(object);
+    lv_point_t intrinsic;
+    lv_text_get_size(&intrinsic, text, lv_obj_get_style_text_font(object, LV_PART_MAIN),
+                     lv_obj_get_style_text_letter_space(object, LV_PART_MAIN),
+                     lv_obj_get_style_text_line_space(object, LV_PART_MAIN),
+                     LV_COORD_MAX, LV_TEXT_FLAG_NONE);
+    std::cout << "LABEL\t" << depth << '\t' << area.x1 << '\t' << area.y1 << '\t'
+              << lv_area_get_width(&area) << '\t' << lv_area_get_height(&area) << '\t'
+              << intrinsic.x << '\t' << intrinsic.y << '\t' << text << '\n';
+  }
+  const uint32_t count = lv_obj_get_child_count(object);
+  for (uint32_t i = 0; i < count; ++i) geometry(lv_obj_get_child(object, i), depth + 1);
 }
 void frame() {
   nova_sim_clock::advance(10); gauge_ui::tick(); lv_timer_handler();
@@ -145,6 +163,7 @@ int main(int argc, char** argv) {
     for (int i = 0; i < 40; ++i) {
       nova_sim_clock::advance(25); gauge_ui::tick(); lv_timer_handler();
     }
+    if (options.geometry) geometry(lv_screen_active());
     if (!savePpm(options.output)) return 1;
     std::cout << "Wrote native 480x320 screenshot " << options.output << '\n';
     return 0;

@@ -10,6 +10,8 @@ export SDL_VIDEODRIVER=dummy
 "$repo_root/tools/build_simulator.sh"
 rm -f "$settings"
 "$repo_root/tools/run_simulator.sh" --self-test
+python3 "$repo_root/tests/test_layout_geometry.py" \
+  "$repo_root/build/mac-simulator/nova-simulator"
 
 for layout in $(seq 0 12); do
   "$repo_root/tools/run_simulator.sh" --layout "$layout" --pattern 10 --rpm 7200 --speed 126 \

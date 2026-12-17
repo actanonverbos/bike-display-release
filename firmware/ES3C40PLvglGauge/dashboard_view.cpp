@@ -17,8 +17,8 @@ void build() {
   dashboard_widgets::root=content;
   dashboard_widgets::reset();
   using namespace dashboard_widgets;
-  text(gauge_ui::state().demo?"DEMO":"MANUAL",10,7,55,14,accent());
-  text(design_catalog::layoutName(gauge_ui::state().layout),70,7,200,14,0xABB8C0,true);
+  text(gauge_ui::state().demo?"DEMO":"MANUAL",10,7,62,14,accent());
+  text(design_catalog::layoutName(gauge_ui::state().layout),80,7,160,14,0xABB8C0,true);
   rule(0,25,320,1);
   // Real icon geometry and a single hit target, including its child strokes.
   lv_obj_t* control=settings_controls::surface(content,428,0,44,32);

@@ -1,5 +1,8 @@
 # Native Mac simulator
 
+This is an internal development and acceptance tool, not a visitor-facing
+product feature or a download promoted by the launch website.
+
 The simulator compiles the same LVGL 9.6.0 UI, layout, pattern, settings and
 controller-state modules as the ES3C40P firmware. Only display/input, clock,
 preferences and hardware allocation are replaced by desktop adapters. It opens
