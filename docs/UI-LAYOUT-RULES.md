@@ -10,11 +10,14 @@ maintaining the current visual families, not a redesign brief.
   only; it must never change layout geometry.
 - Keep readable content at least 6 px from panel edges. Full-bleed backgrounds,
   charts, rules and intentional HUD marks are the only edge exceptions.
-- Reserve y=0..33 for the shared header. Status is x=15, y=9 with a 93 px slot;
+- Reserve y=0..33 for the shared header. Status is x=26, y=9 with a 93 px slot
+  after the 6 px source dot;
   the layout title is centred at x=120, y=9 in a 240 px slot; the Settings target
   remains x=428..471. All header text shares one baseline.
 - Status must describe the source truthfully: `DEMO` for the generated loop and
   `MANUAL` for fixed/controller input. Neither label implies live telemetry.
+- Show source context once in the shared header. Do not repeat simulation or
+  manual-input disclaimers inside an instrument's primary reading area.
 
 ## Readings and units
 
@@ -35,6 +38,8 @@ maintaining the current visual families, not a redesign brief.
   values without crossing the lower 8 px safe area.
 - Card layouts use consistent internal title, value and unit baselines; sibling
   cards retain equal vertical sizes and gutters.
+- Race Bar places its three secondary cards on one y=232 native baseline and
+  retains 36 px below the card row; it has no redundant footer band.
 - History reserves a 6 px left safe area for y-axis labels and keeps its bottom
   summary row inside the panel.
 - Matrix Speed, Amber Console and Vector HUD share one bottom telemetry grid:
@@ -45,6 +50,8 @@ maintaining the current visual families, not a redesign brief.
 
 - Settings rows remain 44 px high and primary touch targets at least 44 x 44 px,
   with the existing expanded hit areas retained for switches and sliders.
+- Settings uses a two-line Nova/title app bar, outlined active tabs and five-row
+  panels ending at y=318 so controls retain a 2 px lower safe area.
 - Page changes remain instant. Disabled endpoints stay visibly disabled.
 - A control may change only its matching firmware setting; layout and pattern
   selection must not silently alter theme, replay startup or imply persistence

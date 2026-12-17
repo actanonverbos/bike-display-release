@@ -65,18 +65,25 @@ def check(layout_index: int, labels: list[dict[str, object]]) -> None:
         require(int(item["iw"]) <= width and int(item["ih"]) <= height,
                 f"{LAYOUTS[layout_index]} {item['text']!r} clips intrinsic text")
     status = label(labels, "MANUAL")
-    require((status["x"], status["y"], status["w"]) == (15, 9, 93),
+    require((status["x"], status["y"], status["w"]) == (26, 9, 93),
             f"{LAYOUTS[layout_index]} status contract changed")
     title = label(labels, LAYOUTS[layout_index])
     require(title["y"] == 9 and center(title) == 240,
             f"{LAYOUTS[layout_index]} title is not panel-centred")
 
     if layout_index == 0:
+        require(not any(item["text"] == "SIMULATED READINGS" for item in labels),
+                "Race Bar repeats source context in a footer")
         rpm = label(labels, "RPM", min_y=150)
         value = label(labels, "20000" if any(i["text"] == "20000" for i in labels) else "4860")
         require(abs(center(rpm) - center(value)) <= 1, "Race Bar RPM unit detached")
         require(int(rpm["y"]) >= int(value["y"]) + int(value["h"]),
                 "Race Bar RPM unit intersects value")
+        cards = [label(labels, title, min_y=200)
+                 for title in ("COOLANT", "VOLTAGE", "THROTTLE")]
+        require(len({item["y"] for item in cards}) == 1,
+                "Race Bar channel cards do not share a baseline")
+        require(cards[0]["y"] == 232, "Race Bar channel row moved unexpectedly")
     if layout_index == 6:
         rpm = label(labels, "RPM", min_y=150)
         value_text = "20000" if any(i["text"] == "20000" for i in labels) else "4860"

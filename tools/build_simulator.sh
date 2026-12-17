@@ -39,7 +39,7 @@ compile_cpp() {
 while IFS= read -r source; do compile_c "$source"; done < <(find "$lvgl_root/src" -name '*.c' -type f | sort)
 for source in "$firmware_dir"/design_digits_*.c; do compile_c "$source"; done
 shared=(dashboard_layouts.cpp dashboard_view.cpp dashboard_widgets.cpp gauge_preferences.cpp
-  gauge_ui.cpp matrix_field.cpp pattern_main.cpp pattern_native.cpp pattern_raster.cpp
+  gauge_ui.cpp matrix_field.cpp nova_mark.cpp pattern_main.cpp pattern_native.cpp pattern_raster.cpp
   pattern_scenes.cpp radar_native.cpp settings_controls.cpp settings_ui.cpp startup_ui.cpp)
 for source in "${shared[@]}"; do compile_cpp "$firmware_dir/$source"; done
 for source in "$repo_root"/simulator/*.cpp; do compile_cpp "$source"; done

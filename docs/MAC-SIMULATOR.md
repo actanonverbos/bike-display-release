@@ -52,7 +52,8 @@ tools/test_simulator.sh
 ```
 
 That command also verifies a repeat capture byte-for-byte, drives the real SDL
-mouse/LVGL event path through Settings, Demo, Hold startup and tap-to-return,
+mouse/LVGL event path through Settings, a pattern picker, RPM scale, Demo, Hold
+startup and tap-to-return,
 and proves a saved layout/theme/brightness survives a new process. Public-safe
 PNG exports are written under `build/simulator-evidence/exports/` for the
 dashboard, Display settings and held Nova startup.

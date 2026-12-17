@@ -38,8 +38,7 @@ void motorsport(design_catalog::Layout layout) {
     text("ENGINE SPEED",10,31,160,14);text("RPM x1000",220,31,90,14);
     revBar(47);reading(Rpm,10,91,196,46);text("RPM",85,138,46,14,accent(),true);
     rule(220,84,1,62);reading(Speed,229,91,80,38);text("km/h",238,134,63,14,accent(),true);
-    channels(159);box(10,213,300,20,0x172126);
-    text("SIMULATED READINGS",10,217,300,14,0xABB8C0,true);
+    channels(170);
   }
 }
 void advanced(design_catalog::Layout layout) {

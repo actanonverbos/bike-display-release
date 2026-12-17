@@ -86,8 +86,12 @@ bool savePpm(const std::string& path) {
   return out.good();
 }
 void geometry(lv_obj_t* object, int depth = 0) {
+  lv_area_t area; lv_obj_get_coords(object, &area);
+  if (lv_obj_check_type(object, &lv_canvas_class)) {
+    std::cout << "CANVAS\t" << depth << '\t' << area.x1 << '\t' << area.y1 << '\t'
+              << lv_area_get_width(&area) << '\t' << lv_area_get_height(&area) << '\n';
+  }
   if (lv_obj_check_type(object, &lv_label_class)) {
-    lv_area_t area; lv_obj_get_coords(object, &area);
     const char* text = lv_label_get_text(object);
     lv_point_t intrinsic;
     lv_text_get_size(&intrinsic, text, lv_obj_get_style_text_font(object, LV_PART_MAIN),
@@ -117,6 +121,11 @@ void click(int x, int y) {
 int selfTest() {
   gauge_ui::showDashboard(); frame(); click(450, 16);
   if (std::string(gauge_ui::pageName()) != "SETTINGS") return 10;
+  const auto rpmBefore=gauge_ui::state().rpmMax;click(432,298);
+  if(gauge_ui::state().rpmMax!=rpmBefore+500)return 14;
+  click(184,70);const auto patternBefore=gauge_ui::state().pattern;
+  click(350,112);click(350,82);
+  if(gauge_ui::state().pattern==patternBefore)return 15;
   click(421, 64); const bool demoBefore = gauge_ui::state().demo; click(411, 108);
   if (gauge_ui::state().demo == demoBefore) return 11;
   click(303, 64); click(240, 212);
