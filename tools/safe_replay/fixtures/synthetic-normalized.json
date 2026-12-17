@@ -1,0 +1,10 @@
+{
+  "schema": "obd-stage1/normalized-preview-v1",
+  "origin": "synthetic",
+  "description": "INVENTED TEST VALUES; no model-specific decoder or vehicle sample",
+  "signals": {
+    "rpm": {"value": 1800, "unit": "rpm", "status": "valid", "age_ms": 10, "ttl_ms": 500},
+    "speed": {"value": 42, "unit": "km/h", "status": "stale", "age_ms": 800, "ttl_ms": 500},
+    "coolant": {"value": null, "unit": "degC", "status": "unavailable", "age_ms": null, "ttl_ms": 2000}
+  }
+}

@@ -1,0 +1,17 @@
+.env
+.env.*
+node_modules/
+dist/
+.Codex/settings.local.json
+Codex.local.md
+.DS_Store
+build/
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.pyc
+recordings/private/
+recordings/raw-vehicle/
+captures/
+local-config.json

@@ -1,0 +1,6 @@
+{"seq":0,"event":"session","origin":"synthetic","utc":"2026-12-15T00:00:00+00:00","elapsed_ns":0,"schema":"obd-stage1/v1","metadata":{"description":"SYNTHETIC TEST BYTES, NOT VEHICLE OR ADAPTER RESPONSES","framing":{"delimiter_hex":"0d0a","max_frame_bytes":64}}}
+{"seq":1,"event":"rx","origin":"synthetic","utc":"2026-12-15T00:00:00.100000+00:00","elapsed_ns":100000000,"payload_hex":"53594e5448455449432d410d"}
+{"seq":2,"event":"rx","origin":"synthetic","utc":"2026-12-15T00:00:00.300000+00:00","elapsed_ns":300000000,"payload_hex":"0a53594e5448455449432d420d0a"}
+{"seq":3,"event":"status","origin":"synthetic","utc":"2026-12-15T00:00:03+00:00","elapsed_ns":3000000000,"status":"stale"}
+{"seq":4,"event":"rx","origin":"synthetic","utc":"2026-12-15T00:00:03.300000+00:00","elapsed_ns":3300000000,"payload_hex":"53594e5448455449432d5441494c"}
+{"seq":5,"event":"end","origin":"synthetic","utc":"2026-12-15T00:00:03.500000+00:00","elapsed_ns":3500000000,"status":"unavailable","detail":"synthetic fixture end"}

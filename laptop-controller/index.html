@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Gauge Controller</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080a0b;color:#f5f7f8}
+    body{max-width:760px;margin:32px auto;padding:0 20px}
+    header,.card{background:#121619;border:1px solid #293238;border-radius:14px;padding:18px;margin:14px 0}
+    h1{margin:0 0 5px;font-size:26px} h2{font-size:16px;color:#a7b0b5}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    button,select,input{width:100%;box-sizing:border-box;background:#20272b;color:white;border:1px solid #465158;border-radius:9px;padding:11px}
+    button{cursor:pointer} button.primary{background:#ff9d00;color:#111;border:0;font-weight:700}
+    label{display:block;color:#a7b0b5;margin-bottom:7px}.value{color:#fff;float:right}
+    #status{font-family:ui-monospace,monospace;color:#00e676;white-space:pre-wrap;min-height:44px}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><h1>Nova Display Prototype</h1><div id="connection">USB controller disconnected</div></header>
+  <p><strong>Simulation controller:</strong> values entered here are synthetic or manual test inputs, not vehicle telemetry.</p>
+  <button id="connect" class="primary">Connect gauge over USB</button>
+  <div class="card grid">
+    <div><label>Page</label><select id="page"><option>DASH</option><option>SETTINGS</option><option disabled>STARTUP</option></select></div>
+    <div><label>Simulation mode</label><select id="demo"><option value="1">Synthetic loop</option><option value="0">Manual test values</option></select></div>
+    <div><label>Dashboard colour</label><select id="theme"></select></div>
+    <div><label>Layout</label><select id="layout"></select></div>
+    <div><label>Background pattern</label><select id="pattern"></select></div>
+    <div><label>Animation palette</label><select id="animation"></select></div>
+    <div><label>High RPM colour</label><select id="warning"></select></div>
+    <div><label>Startup mark colour</label><select id="logo"></select></div>
+    <div><label>Animated background</label><select id="background"><option value="ON">On</option><option value="OFF">Off</option></select></div>
+    <div><label>Sweep speed</label><select id="sweepspeed"><option>NORMAL</option><option>FAST</option></select></div>
+    <div><label for="rpmmax">RPM scale maximum</label><input id="rpmmax" type="number" min="4000" max="20000" step="500" value="9000"></div>
+    <div><label>Startup</label><button id="replay">Replay startup</button></div>
+    <div><label for="startupHold">Continuous startup display</label><button id="startupHold">Hold startup</button></div>
+  </div>
+  <div class="card"><h2>Synthetic/manual test values</h2>
+    <label>RPM <span id="rpmValue" class="value">1200</span></label>
+    <input id="rpm" type="range" min="0" max="12000" step="100" value="1200">
+    <label>Speed <span id="speedValue" class="value">0 km/h</span></label>
+    <input id="speed" type="range" min="0" max="240" value="0">
+    <label>Brightness <span id="brightnessValue" class="value">85%</span></label>
+    <input id="brightness" type="range" min="5" max="100" value="85">
+    <label>Background visibility</label><select id="visibility"><option value="12">Subtle — 12%</option><option value="25">Balanced — 25%</option><option value="40">Bold — 40%</option><option value="custom">Custom</option></select>
+    <label>Background level <span id="bglevelValue" class="value">12%</span></label>
+    <input id="bglevel" type="range" min="0" max="100" value="12">
+  </div>
+  <div class="card"><h2>Apply your /design choices</h2>
+    <label for="designLink">Paste a shared design link</label><input id="designLink" type="url">
+    <button id="applyDesign">Apply layout, pattern and colours</button>
+    <p>Hold startup keeps the background moving behind a static neutral mark. Tap anywhere to return to Startup settings. Page changes are instant.</p>
+  </div>
+  <div class="card"><h2>Live device state</h2><div id="status">Waiting for connection…</div></div>
+  <script src="controller.js"></script>
+</body>
+</html>
