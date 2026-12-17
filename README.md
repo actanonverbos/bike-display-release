@@ -16,7 +16,11 @@ thermal/vibration behaviour and road use are unverified.
 The firmware starts with an obvious synthetic demo loop. The browser controller
 labels its RPM and speed inputs as synthetic/manual test values. The offline
 replay tool never opens Bluetooth or serial and never presents captured bytes as
-decoded vehicle signals. Missing, stale or unvalidated values remain unavailable.
+decoded vehicle signals. Its offline normalization path can mark omitted, stale
+or unavailable fields, but the current firmware's manual numeric state has no
+expiry model: a bench value may remain displayed until another value replaces
+it. A future live-telemetry integration must add freshness/unavailable handling
+before it can safely drive the display.
 
 There is no live ECU transport or model-specific decoder in this repository.
 Do not connect it to a vehicle or infer compatibility from the UI.
