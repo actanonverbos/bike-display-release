@@ -6,6 +6,7 @@ dist/
 Codex.local.md
 .DS_Store
 build/
+simulator/evidence/
 __pycache__/
 .venv/
 .ruff_cache/

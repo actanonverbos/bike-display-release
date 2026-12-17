@@ -37,3 +37,21 @@ jobs:
           arduino-cli lib install "lvgl@9.6.0"
       - name: Compile firmware with warnings enabled
         run: bash tools/build_firmware.sh
+
+  mac-simulator:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install verified simulator dependencies
+        run: |
+          brew install sdl2
+          pkg-config --modversion sdl2
+          curl -fsSL -o "$RUNNER_TEMP/lvgl-9.6.0.tar.gz" \
+            https://github.com/lvgl/lvgl/archive/refs/tags/v9.6.0.tar.gz
+          echo "b20ee3acc1bba13c62d854f9ebd62e4c51e0b443b1e0225892e86442defa84df  $RUNNER_TEMP/lvgl-9.6.0.tar.gz" \
+            | shasum -a 256 -c -
+          tar xzf "$RUNNER_TEMP/lvgl-9.6.0.tar.gz"
+      - name: Build and render complete catalogue
+        env:
+          LVGL_ROOT: ${{ github.workspace }}/lvgl-9.6.0
+        run: bash tools/test_simulator.sh

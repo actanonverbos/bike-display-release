@@ -28,6 +28,7 @@ lv_obj_t* button(lv_obj_t* parent, const char* title, int x, int y,
                  int width, lv_event_cb_t callback, intptr_t id) {
   lv_obj_t* item = surface(parent, x, y, width, 40);
   lv_obj_set_clickable(item, true);
+  lv_obj_set_ext_click_area(item, 2);
   lv_obj_add_event_cb(item, callback, LV_EVENT_CLICKED, reinterpret_cast<void*>(id));
   lv_obj_t* label = text(item, title, 0, 0);
   lv_obj_center(label);
@@ -37,7 +38,7 @@ lv_obj_t* button(lv_obj_t* parent, const char* title, int x, int y,
   return item;
 }
 void selected(lv_obj_t* button, bool active, uint32_t accent) {
-  lv_obj_set_style_bg_color(button, lv_color_hex(active ? accent : 0x151A1E), 0);
+  lv_obj_set_style_bg_color(button, lv_color_hex(active ? accent : 0x10171B), 0);
   lv_obj_set_style_border_width(button, 1, 0);
   lv_obj_set_style_border_color(button, lv_color_hex(active ? accent : 0x354149), 0);
   lv_obj_set_style_text_color(lv_obj_get_child(button, 0),

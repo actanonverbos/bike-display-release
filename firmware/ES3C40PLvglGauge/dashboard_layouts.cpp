@@ -5,7 +5,7 @@ namespace {
 void performance() {
   text("RPM x1000",18,32,160,14,accent());revBar(50,false,18);
   rule(10,94,300,1);
-  reading(Rpm,15,108,190,50,true);text("RPM",205,145,35,14);
+  reading(Rpm,15,108,190,50,true);text("RPM",95,160,30,14,0xF4F7F8,true);
   rule(242,108,1,60);reading(Speed,251,112,62,32,true);
   text("km/h",252,151,60,14,accent(),true);
   rule(0,176,320,1);rule(107,183,1,57);rule(218,183,1,57);
@@ -36,10 +36,9 @@ void motorsport(design_catalog::Layout layout) {
     revBar(108);channels(146);rule(0,194,320,1);spectrum(194);
   } else {
     text("ENGINE SPEED",10,31,160,14);text("RPM x1000",220,31,90,14);
-    revBar(47);reading(Rpm,10,91,196,46);text("RPM",160,138,46,14,accent());
-    rule(220,84,1,62);reading(Speed,229,91,80,38);text("km/h",246,134,63,14,accent());
-    channels(159);box(10,213,300,20,0x172126);
-    text("SIMULATED READINGS",10,217,300,14,0xABB8C0,true);
+    revBar(47);reading(Rpm,10,91,196,46);text("RPM",85,138,46,14,accent(),true);
+    rule(220,84,1,62);reading(Speed,229,91,80,38);text("km/h",238,134,63,14,accent(),true);
+    channels(170);
   }
 }
 void advanced(design_catalog::Layout layout) {
@@ -72,7 +71,7 @@ void graph() {
   history();text("60 seconds",208,184,100,14,0xB7C1C8);
   for(int i=0;i<7;++i) {
     char label[8];snprintf(label,sizeof(label),"%.1f",gauge_ui::state().rpmMax/1000.f*(6-i)/6);
-    text(label,0,92+i*14,30,14,0xABB8C0);
+    text(label,4,92+i*14,28,14,0xABB8C0);
   }
   rule(4,204,312,1);text("TPS",10,215,45,14);
   reading(Throttle,58,210,70,20,true);text("%",131,216,20,14);
@@ -106,9 +105,9 @@ void retro(design_catalog::Layout layout) {
     rule(302,117,10,1,accent());rule(307,112,1,10,accent());
   }
   revBar(191,false,30,false);
-  text("RPM",12,218,43,14,accent());reading(Rpm,54,213,92,21,true,accent());
-  reading(Coolant,195,213,44,21,true,accent());text("C",241,219,18,14,accent());
-  reading(Voltage,251,213,50,21,true,accent());text("V",306,219,14,14,accent());
+  text("RPM",12,218,40,14,accent());reading(Rpm,54,213,92,21,true,accent());
+  reading(Coolant,190,213,44,21,true,accent());text("C",235,219,16,14,accent());
+  reading(Voltage,252,213,48,21,true,accent());text("V",302,219,12,14,accent());
 }
 }
 void build(design_catalog::Layout layout) {
