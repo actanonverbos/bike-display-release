@@ -53,6 +53,14 @@ listed in [setup](docs/SETUP.md), then run:
 bash tools/build_firmware.sh
 ```
 
+The native Mac simulator compiles the same LVGL UI modules without opening any
+transport. See [Mac simulator setup](docs/MAC-SIMULATOR.md), then run:
+
+```sh
+bash tools/build_simulator.sh
+bash tools/test_simulator.sh
+```
+
 Run the offline examples without installing Python packages:
 
 ```sh

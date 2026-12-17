@@ -6,6 +6,7 @@ This repository does not vendor dependency source. Its firmware build downloads:
 |---|---:|---|---|
 | Arduino core for ESP32 | 3.2.0 | LGPL-2.1-or-later | Board core and ESP32 APIs |
 | LVGL | 9.6.0 | MIT (LVGL core) | Embedded UI library and bundled Montserrat fonts |
+| SDL2 | 2.x (2.32.10 locally verified) | zlib | Native Mac simulator display and pointer input |
 
 The ESP32 board package also links precompiled libraries produced from ESP-IDF
 5.4 (`2f7dcd862a`) and component dependencies. ESP-IDF's original code is
@@ -24,6 +25,11 @@ where present. Those obligations remain independent of the first-party licence.
 GitHub Actions uses commit-pinned official `actions/checkout`,
 `actions/setup-python` and `arduino/setup-arduino-cli`. They are CI tooling, not
 copied into the firmware source.
+
+The Mac simulator links a system-installed SDL2 rather than vendoring it. A
+source-only checkout therefore contains no SDL code. Preserve SDL's zlib notice
+with any redistributed simulator binary; the local evidence build used 2.32.10,
+while hosted CI records the exact Homebrew-resolved 2.x version in its log.
 
 ## Deliberately excluded assets
 
@@ -60,3 +66,4 @@ first-party code.
 - [ESP32 Arduino library builder](https://github.com/espressif/esp32-arduino-lib-builder)
 - [ESP-IDF copyright and third-party overview](https://github.com/espressif/esp-idf/blob/v5.4/docs/en/COPYRIGHT.rst)
 - [LVGL core licence](https://github.com/lvgl/lvgl/blob/v9.6.0/LICENCE.txt)
+- [SDL licence](https://github.com/libsdl-org/SDL/blob/release-2.32.10/LICENSE.txt)

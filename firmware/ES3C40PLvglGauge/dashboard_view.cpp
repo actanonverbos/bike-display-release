@@ -17,7 +17,7 @@ void build() {
   dashboard_widgets::root=content;
   dashboard_widgets::reset();
   using namespace dashboard_widgets;
-  text("DEMO",10,7,55,14,accent());
+  text(gauge_ui::state().demo?"DEMO":"MANUAL",10,7,55,14,accent());
   text(design_catalog::layoutName(gauge_ui::state().layout),70,7,200,14,0xABB8C0,true);
   rule(0,25,320,1);
   // Real icon geometry and a single hit target, including its child strokes.
@@ -37,7 +37,7 @@ void build() {
 void begin(lv_obj_t* screen) { host=screen;valid=false; }
 void refresh() {
   const auto& state=gauge_ui::state();
-  if(!valid || state.layout!=rendered.layout || state.theme!=rendered.theme || state.warningColour!=rendered.warningColour || state.rpmMax!=rendered.rpmMax)build();
+  if(!valid || state.layout!=rendered.layout || state.theme!=rendered.theme || state.warningColour!=rendered.warningColour || state.rpmMax!=rendered.rpmMax || state.demo!=rendered.demo)build();
   dashboard_widgets::update(millis());rendered=state;valid=true;
 }
 void record(uint32_t now) { dashboard_widgets::record(now); }
