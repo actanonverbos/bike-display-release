@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible software problem using synthetic or offline data.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach raw vehicle captures, identifiers, credentials or personal data.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The exact commit SHA where the problem occurs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser or compiler and relevant versions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use a synthetic fixture or manual input where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety
+      options:
+        - label: This report contains no raw private vehicle capture, identifier, credential or personal data.
+          required: true
