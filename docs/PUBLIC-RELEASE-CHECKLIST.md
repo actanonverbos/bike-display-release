@@ -21,8 +21,8 @@ vehicle validation by themselves.
 - [x] Issue templates distinguish bugs, documentation and compatibility evidence.
 - [x] `AGENTS.md` gives Codex and other coding agents the safety, architecture,
   verification and release boundaries required to work in the repository.
-- [ ] Fresh-clone verification at the exact proposed public commit.
-- [ ] Confirm repository description, homepage and public visibility together.
+- [x] Fresh-clone host and release-hygiene verification on the proposed public tree.
+- [x] Repository description and homepage set; visibility changes after merge.
 
 ## Product evidence
 
