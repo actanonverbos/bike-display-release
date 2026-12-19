@@ -23,6 +23,6 @@ Before public visibility:
 
 - confirm the rights holder and copyright notice;
 - confirm the website-derived design geometry is first-party and licensable;
-- resolve the display initialization provenance noted in third-party notices;
+- verify the licensed replacement display initialization on the physical panel;
 - choose Apache-2.0 or MIT and add the exact canonical licence text;
 - rerun the sanitized-file manifest and fresh-clone checks.

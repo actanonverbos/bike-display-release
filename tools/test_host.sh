@@ -15,6 +15,9 @@ flags=(-std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -I "$firmwa
 "${CXX:-c++}" "${flags[@]}" "$workspace_dir/tests/rpm_scale_test.cpp" \
   -o "$build_dir/rpm-scale-tests"
 "$build_dir/rpm-scale-tests"
+"${CXX:-c++}" "${flags[@]}" "$workspace_dir/tests/st7796s_init_test.cpp" \
+  -o "$build_dir/st7796s-init-tests"
+"$build_dir/st7796s-init-tests"
 "${CXX:-c++}" "${flags[@]}" "$workspace_dir/tests/radar_native_test.cpp" \
   "$firmware/radar_native.cpp" -o "$build_dir/radar-native-tests"
 "$build_dir/radar-native-tests" "$build_dir/pattern-preview/RADAR-native.ppm"
