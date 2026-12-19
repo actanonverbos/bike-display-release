@@ -1,68 +1,103 @@
-# Nova bike display software release candidate
+# Nova bike display
 
-This private staging repository contains a sanitized software candidate for the
-LCDWIKI ES3C40P N16R8 ESP32-S3 prototype: current display firmware, a local USB
-controller, and offline-only replay fixtures. It has fresh history and does not
-contain internal commercial planning, raw vehicle captures or third-party brand
-artwork.
+Nova is a configurable auxiliary motorcycle display built around a 4-inch
+ESP32-S3 touchscreen. This repository is the reviewed software candidate for the
+display firmware, a local manual controller and offline synthetic-data tools.
 
-This is development software, not a saleable or vehicle-qualified product. The
-factory instrument cluster remains authoritative. Exact-bike data access,
-compatibility, protected vehicle power, enclosure sealing, sunlight readability,
-thermal/vibration behaviour and road use are unverified.
+> **Development status:** the interface and physical display firmware work. Nova
+> is not yet connected to verified live data from a supported bike. There is no
+> model-specific OBD-style, K-line or CAN mapping in this repository.
 
-## Simulation and unavailable data
+The factory instrument cluster remains installed, visible and authoritative.
+Nova is an additional development display, not a replacement safety instrument.
 
-The firmware starts with an obvious synthetic demo loop. The browser controller
-labels its RPM and speed inputs as synthetic/manual test values. The offline
-replay tool never opens Bluetooth or serial and never presents captured bytes as
-decoded vehicle signals. Its offline normalization path can mark omitted, stale
-or unavailable fields, but the current firmware's manual numeric state has no
-expiry model: a bench value may remain displayed until another value replaces
-it. A future live-telemetry integration must add freshness/unavailable handling
-before it can safely drive the display.
+## What you can use
 
-There is no live ECU transport or model-specific decoder in this repository.
-Do not connect it to a vehicle or infer compatibility from the UI.
+| Area | Status | What that means |
+|---|---|---|
+| Display interface | Working | Dashboard, settings, startup and persistent preferences run on the target firmware. |
+| Synthetic demo | Working | Manual RPM/speed inputs and offline fixtures exercise the UI without a vehicle. |
+| Host checks | Working | UI catalogue, controller protocol and offline replay tests run without hardware. |
+| Exact-bike connection | Not verified | Connector, electrical transport and useful live readings still need read-only capture on an exact bike. |
+| Vehicle profiles | Not available | No bike, model year or market is claimed as supported. |
+| Road-ready hardware | Not available | Protected power, final harness, enclosure sealing and environmental tests remain open. |
 
-## Supported development target
+## Try it in five minutes
 
-- Board: LCDWIKI ES3C40P N16R8 / ESP32-S3
-- Display: 480 x 320 landscape UI on the board's ST7796S panel
-- Touch: FT6336U
-- Arduino ESP32 core: `3.2.0`
-- LVGL: `9.6.0`
-- Arduino CLI: CI pins `1.6.0`
-
-The current source tree was locally verified against that pinned toolchain.
-Hardware flashing and vehicle connection are outside this release candidate.
-
-## Local checks
-
-With Node.js, Python 3.10+ and a C++17 compiler available:
+You need Python 3.10+ and a modern browser. No packages, accounts, vehicle or
+display board are required for the local manual controller.
 
 ```sh
-bash tools/test_host.sh
-python3 tools/check_release.py
+git clone https://github.com/actanonverbos/bike-display-release.git
+cd bike-display-release
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-For the firmware build, install Arduino CLI and the pinned ESP32/LVGL versions
-listed in [setup](docs/SETUP.md), then run:
+Open <http://127.0.0.1:8080/laptop-controller/>. Use the controls as synthetic
+manual inputs. Leave the serial selector alone unless you are working with a
+separately authorized bench display.
 
-```sh
-bash tools/build_firmware.sh
-```
-
-Run the offline examples without installing Python packages:
+Run the offline examples in a second terminal:
 
 ```sh
 python3 -m tools.safe_replay replay tools/safe_replay/fixtures/synthetic-notifications.jsonl
 python3 -m tools.safe_replay bridge-preview tools/safe_replay/fixtures/synthetic-normalized.json
 ```
 
+For the complete host and firmware setup, follow
+[Getting started](docs/GETTING_STARTED.md).
+
+## What “not mapped yet” means
+
+The dashboard currently receives synthetic or manually injected values. A
+screen labelled RPM, speed or coolant does not prove that the same reading can
+be obtained from a particular motorcycle.
+
+A vehicle profile will only be added after read-only exact-bike work establishes:
+
+1. the connector pins and electrical transport;
+2. the diagnostic or observed message path;
+3. repeated raw responses correlated with an independent reference;
+4. units, formulas, update rates and failure behaviour; and
+5. explicit unavailable and stale-data handling.
+
+Connector shape, an adjacent model or a candidate PID is not compatibility
+evidence. See the [development roadmap](docs/ROADMAP.md).
+
+## Follow development
+
+When this repository opens publicly, use GitHub’s **Watch** menu at the top of
+the page and select **Custom** to choose releases, issues and pull requests. Use
+**Star** if you only want to bookmark the project.
+
+- [Project roadmap](docs/ROADMAP.md)
+- [Current release boundary](docs/PUBLIC-RELEASE-CHECKLIST.md)
+- [Security and data handling](SECURITY.md)
+- [Support and questions](SUPPORT.md)
+
+The repository is still in private release review. A public URL should not be
+treated as available until GitHub visibly shows the repository and a licence has
+been applied.
+
+## Supported development target
+
+- Board: LCDWIKI ES3C40P N16R8 / ESP32-S3
+- Display: ST7796S, 480 × 320 landscape
+- Touch: FT6336U
+- Arduino ESP32 core: `3.2.0`
+- LVGL: `9.6.0`
+- Arduino CLI in CI: `1.6.0`
+
+Hardware flashing and vehicle connection are outside the public quick start.
+The repository deliberately contains no upload command.
+
 ## Licence and contributions
 
-No first-party software licence has been granted yet. See
-[licence decision](LICENSE-DECISION.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
-The repository is closed to unsolicited contributions while provenance and the
-public-release boundary are being finalized; see [CONTRIBUTING.md](CONTRIBUTING.md).
+No first-party software licence has been granted yet. Default copyright applies
+until the release gate in [LICENSE-DECISION.md](LICENSE-DECISION.md) is resolved.
+Do not redistribute or treat this private candidate as open source yet.
+
+The intended release is free software that people can use and fork under the
+selected licence. Development remains creator-led: issues can be useful without
+creating an obligation to accept unsolicited pull requests. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) before opening anything.

@@ -1,0 +1,37 @@
+name: Compatibility evidence
+description: Share a safely redacted lead for exact-bike, read-only investigation.
+title: "evidence: "
+labels: [compatibility-evidence]
+body:
+  - type: markdown
+    attributes:
+      value: A submission is a research lead, not a compatibility claim. Do not upload raw private captures or vehicle identifiers.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Exact model, year and market
+    validations:
+      required: true
+  - type: input
+    id: connector
+    attributes:
+      label: Connector and read-only tool
+      description: State what was physically observed and the reader used.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Safely shareable evidence
+      description: Describe the independent reference, repeated observation and source. Do not paste raw captures here.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I understand this does not establish support or compatibility.
+          required: true
+        - label: This report contains no VIN, registration, device identifier, credential or personal data.
+          required: true
