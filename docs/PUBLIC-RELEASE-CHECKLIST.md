@@ -1,15 +1,15 @@
 # Public release checklist
 
-This file is the visible gate between the private candidate and a public GitHub
-repository. Local or hosted tests do not complete legal, physical or vehicle
-validation by themselves.
+This file records the boundary between the open-source repository and later
+hardware or vehicle claims. Local or hosted tests do not complete physical or
+vehicle validation by themselves.
 
 ## Source and rights
 
-- [ ] Confirm the first-party rights holder and copyright notice.
-- [ ] Select and add the canonical Apache-2.0 or MIT licence text.
-- [ ] Resolve or replace the isolated LCDWIKI panel initialization sequence.
-- [ ] Recheck third-party notices against the exact published tree.
+- [x] Confirm the first-party rights holder and copyright notice.
+- [x] Select Apache-2.0 and add the canonical licence text.
+- [x] Replace the LCDWIKI-derived sequence with a traceable MIT implementation.
+- [x] Recheck third-party notices against the exact source tree.
 - [ ] Generate a component-level SBOM/notices before distributing binaries.
 
 ## Public repository
@@ -21,11 +21,12 @@ validation by themselves.
 - [x] Issue templates distinguish bugs, documentation and compatibility evidence.
 - [x] `AGENTS.md` gives Codex and other coding agents the safety, architecture,
   verification and release boundaries required to work in the repository.
-- [x] Fresh-clone verification at the exact proposed public commit.
+- [ ] Fresh-clone verification at the exact proposed public commit.
 - [ ] Confirm repository description, homepage and public visibility together.
 
 ## Product evidence
 
+- [ ] Licensed replacement initialization exercised on the physical ES3C40P.
 - [ ] Exact-bike connector and electrical transport verified.
 - [ ] Useful readings captured and correlated with an independent reference.
 - [ ] Versioned vehicle profile passes stale/disconnected tests.
