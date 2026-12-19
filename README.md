@@ -4,6 +4,10 @@ Nova is a configurable auxiliary motorcycle display built around a 4-inch
 ESP32-S3 touchscreen. This repository is the reviewed software candidate for the
 display firmware, a local manual controller and offline synthetic-data tools.
 
+Nova software will be completely free to use. There is no paid software tier.
+The hardware may later become a product, but access to the released software is
+not planned as a subscription or paid unlock.
+
 > **Development status:** the interface and physical display firmware work. Nova
 > is not yet connected to verified live data from a supported bike. There is no
 > model-specific OBD-style, K-line or CAN mapping in this repository.
@@ -75,9 +79,32 @@ the page and select **Custom** to choose releases, issues and pull requests. Use
 - [Security and data handling](SECURITY.md)
 - [Support and questions](SUPPORT.md)
 
-The repository is still in private release review. A public URL should not be
-treated as available until GitHub visibly shows the repository and a licence has
-been applied.
+The public release will be announced when the reviewed package and its licence
+are available together.
+
+## Open source foundations
+
+Nova is built with established open source tools and libraries:
+
+- [LVGL](https://lvgl.io/) `9.6.0` for the embedded interface;
+- [Arduino core for ESP32](https://github.com/espressif/arduino-esp32) `3.2.0`;
+- [Arduino CLI](https://arduino.github.io/arduino-cli/) `1.6.0` in CI;
+- Python's standard library for offline replay and release tooling; and
+- browser platform APIs for the dependency-free local controller.
+
+Exact licences and binary notices will ship in the release manifest. The
+isolated display-initialization sequence remains outside the public release
+until its permission or replacement gate is resolved.
+
+## Agentic development
+
+Nova is developed agentically, primarily with Codex, under Isaac Cullinane's
+direction and review. Coding agents follow the repository's safety boundaries,
+update tests with behavior and distinguish compiled software from physical bike
+evidence.
+
+- [Instructions for Codex and other coding agents](AGENTS.md)
+- [How agentic development is used](docs/AGENTIC_DEVELOPMENT.md)
 
 ## Supported development target
 
@@ -97,7 +124,7 @@ No first-party software licence has been granted yet. Default copyright applies
 until the release gate in [LICENSE-DECISION.md](LICENSE-DECISION.md) is resolved.
 Do not redistribute or treat this private candidate as open source yet.
 
-The intended release is free software that people can use and fork under the
-selected licence. Development remains creator-led: issues can be useful without
-creating an obligation to accept unsolicited pull requests. Read
+The release will be completely free software that people can use and fork under
+the selected licence. Development remains creator-led: issues can be useful
+without creating an obligation to accept unsolicited pull requests. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) before opening anything.

@@ -19,7 +19,9 @@ validation by themselves.
 - [x] New-user setup works without a vehicle or physical board.
 - [x] CI checks host software, release hygiene and firmware compilation.
 - [x] Issue templates distinguish bugs, documentation and compatibility evidence.
-- [ ] Fresh-clone verification at the exact proposed public commit.
+- [x] `AGENTS.md` gives Codex and other coding agents the safety, architecture,
+  verification and release boundaries required to work in the repository.
+- [x] Fresh-clone verification at the exact proposed public commit.
 - [ ] Confirm repository description, homepage and public visibility together.
 
 ## Product evidence
