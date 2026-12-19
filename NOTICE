@@ -1,0 +1,8 @@
+Nova
+Copyright 2026 Isaac Cullinane
+
+This product includes software developed by the Nova project.
+
+The ST7796S initialization is adapted from Adafruit_ST7796S.cpp,
+Copyright (c) 2025 Limor Fried/Ladyada for Adafruit Industries,
+and is used under the MIT License. See LICENSES/Adafruit-ST7796S-MIT.txt.

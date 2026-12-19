@@ -1,9 +1,11 @@
 # Contribution policy
 
-This project is creator-led. Unsolicited pull requests, code submissions and
-asset submissions are not currently accepted. When the repository becomes
-public, focused issues for reproducible bugs, documentation problems and safely
-shareable compatibility evidence will be welcome.
+Nova is open-source software with a creator-led development model. Unsolicited
+pull requests, code submissions and asset submissions are not currently
+accepted. People are welcome to fork and adapt the project under Apache-2.0.
+
+Focused issues for reproducible bugs, documentation problems and safely
+shareable compatibility evidence are welcome.
 
 Before opening an issue:
 
@@ -13,9 +15,8 @@ Before opening an issue:
 - never upload raw private captures, identifiers or credentials; and
 - never describe an unverified mapping or related bike as supported.
 
-This contribution policy is operationally separate from the eventual software
-licence. A permissive software licence would allow lawful forks and reuse under
-its terms; it would not create an obligation to accept upstream contributions,
-provide support or merge changes.
+This contribution policy is separate from the software licence. Open source
+permits lawful forks and reuse under its terms; it does not require the
+maintainer to accept contributions, provide support or merge changes.
 
 See [SUPPORT.md](SUPPORT.md) for the issue categories and current support scope.

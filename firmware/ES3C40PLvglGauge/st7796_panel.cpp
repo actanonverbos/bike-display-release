@@ -3,7 +3,7 @@
 #include <driver/spi_master.h>
 
 #include "board_config.h"
-#include "lcdwiki_st7796_init.h"
+#include "st7796s_init.h"
 
 namespace st7796_panel {
 namespace {
@@ -41,8 +41,8 @@ void commandData(uint8_t cmd, const uint8_t* values, size_t count) {
 }
 
 void initRegisters() {
-  lcdwiki_st7796_init::apply(commandData, command,
-      [](uint32_t milliseconds) { delay(milliseconds); });
+  st7796s_init::apply(commandData, command,
+                     [](uint32_t milliseconds) { delay(milliseconds); });
 }
 
 void setWindow(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {

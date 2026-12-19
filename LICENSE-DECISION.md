@@ -1,28 +1,23 @@
-# First-party licence decision gate
+# Licence scope
 
-No licence is granted for first-party files in this staging repository yet.
-Default copyright applies until the rights holder deliberately selects and adds a
-licence. This private repository is therefore a review candidate, not a public
-open-source release.
+Copyright 2026 Isaac Cullinane.
 
-## Proposed options
+Unless a file or notice says otherwise, first-party Nova software in this
+repository is licensed under the Apache License, Version 2.0. The canonical
+terms are in [LICENSE](LICENSE).
 
-1. **Apache License 2.0** — proposed default if the goal is free customization
-   with an express patent grant and preservation of notices. It is longer and
-   requires a deliberate copyright/NOTICE review.
-2. **MIT License** — simpler permissive option, consistent with LVGL's core
-   licence, but without Apache 2.0's express patent language.
+The Apache-2.0 licence permits use, modification and redistribution, including
+commercial use, subject to its terms. It does not require the maintainer to
+accept contributions, provide support or publish private commercial material.
 
-Do not apply either option to files whose ownership or source provenance is not
-confirmed. The final choice must cover only first-party work and preserve all
-third-party licence obligations.
+## Separately licensed material
 
-## Release gate
+`firmware/ES3C40PLvglGauge/st7796s_init.h` is adapted from Adafruit's
+MIT-licensed ST7796S driver and retains its upstream notice. The corresponding
+MIT text is in `LICENSES/Adafruit-ST7796S-MIT.txt`.
 
-Before public visibility:
+Arduino ESP32, LVGL and other downloaded build dependencies remain under their
+respective upstream licences. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-- confirm the rights holder and copyright notice;
-- confirm the website-derived design geometry is first-party and licensable;
-- resolve the display initialization provenance noted in third-party notices;
-- choose Apache-2.0 or MIT and add the exact canonical licence text;
-- rerun the sanitized-file manifest and fresh-clone checks.
+The Nova name and logos identify this project. The Apache-2.0 software licence
+does not grant trademark rights or imply endorsement of modified products.

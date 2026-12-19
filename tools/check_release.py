@@ -34,7 +34,19 @@ def main():
     if missing:
         raise SystemExit(f"missing required ignore entries: {sorted(missing)}")
     failures = []
+    retired_panel_file = ROOT / "firmware/ES3C40PLvglGauge/lcdwiki_st7796_init.h"
+    if retired_panel_file.exists():
+        failures.append("unlicensed LCDWIKI panel sequence is present")
+    adafruit_notice = ROOT / "LICENSES/Adafruit-ST7796S-MIT.txt"
+    if not adafruit_notice.is_file():
+        failures.append("Adafruit ST7796S MIT notice is missing")
+    if not (ROOT / "LICENSE").is_file():
+        failures.append("Apache-2.0 licence is missing")
+    if not (ROOT / "NOTICE").is_file():
+        failures.append("Apache NOTICE file is missing")
     for path in tracked_files():
+        if not path.is_file():
+            continue
         if path.suffix in SOURCE_SUFFIXES:
             lines = path.read_text(errors="strict").splitlines()
             if len(lines) > 400:
