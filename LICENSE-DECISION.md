@@ -3,10 +3,10 @@
 Copyright 2026 Isaac Cullinane.
 
 Unless a file or notice says otherwise, first-party Nova software in this
-repository is licensed under the Apache License, Version 2.0. The canonical
-terms are in [LICENSE](LICENSE).
+repository is licensed under the MIT License. The canonical terms are in
+[LICENSE](LICENSE).
 
-The Apache-2.0 licence permits use, modification and redistribution, including
+The MIT licence permits use, modification and redistribution, including
 commercial use, subject to its terms. It does not require the maintainer to
 accept contributions, provide support or publish private commercial material.
 
@@ -19,5 +19,5 @@ MIT text is in `LICENSES/Adafruit-ST7796S-MIT.txt`.
 Arduino ESP32, LVGL and other downloaded build dependencies remain under their
 respective upstream licences. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-The Nova name and logos identify this project. The Apache-2.0 software licence
-does not grant trademark rights or imply endorsement of modified products.
+The Nova name and logos identify this project. The MIT software licence does not
+grant permission to imply endorsement of modified products.
