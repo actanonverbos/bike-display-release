@@ -7,15 +7,15 @@ Nova advances when evidence exists, rather than when a date is announced.
 The target firmware, dashboard catalogue, settings, startup experience, local
 manual controller and offline synthetic fixtures are implemented and tested.
 
-## 2. Reviewed free software release — preparing
+## 2. Reviewed free software release — available
 
-Before public visibility:
+The public release includes:
 
-- select and apply the first-party licence;
-- resolve the isolated display-initialization provenance gate;
-- verify the public file manifest and fresh-clone instructions;
-- publish notices and a release manifest; and
-- confirm that no private captures, identifiers or commercial records exist.
+- first-party software under the MIT License;
+- a traceable MIT-licensed display initialization;
+- a verified public file manifest and fresh-clone instructions;
+- dependency and attribution notices; and
+- no private captures, identifiers or commercial records.
 
 ## 3. Exact-bike read-only discovery — not started
 

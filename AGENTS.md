@@ -66,7 +66,7 @@ keep lint and compiler output warning-free, and preserve the CI workflow.
 - Do not merge, publish, deploy, flash hardware or make the repository public
   without explicit authorization.
 - Never commit generated builds, private captures, `.env` files or credentials.
-- The software is free and open source under Apache-2.0. Preserve `LICENSE`,
+- The software is free and open source under the MIT License. Preserve `LICENSE`,
   `NOTICE`, the separately licensed Adafruit file and all third-party notices.
 
 See `docs/AGENTIC_DEVELOPMENT.md` for the public explanation of this workflow.

@@ -7,7 +7,7 @@ a local manual controller and offline synthetic-data tools.
 The project is intended as a practical starting point for people using Codex or
 another agentic coding tool to build their own display, interface or embedded
 hardware project. The software can be used, modified and redistributed under
-the Apache License 2.0. There is no paid software tier.
+the MIT License. There is no paid software tier.
 
 > **Development status:** the interface is implemented and the firmware
 > compiles. Nova is not connected to verified live data from a supported bike.

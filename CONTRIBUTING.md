@@ -2,7 +2,7 @@
 
 Nova is open-source software with a creator-led development model. Unsolicited
 pull requests, code submissions and asset submissions are not currently
-accepted. People are welcome to fork and adapt the project under Apache-2.0.
+accepted. People are welcome to fork and adapt the project under the MIT License.
 
 Focused issues for reproducible bugs, documentation problems and safely
 shareable compatibility evidence are welcome.

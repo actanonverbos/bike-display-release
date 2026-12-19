@@ -7,7 +7,7 @@ vehicle validation by themselves.
 ## Source and rights
 
 - [x] Confirm the first-party rights holder and copyright notice.
-- [x] Select Apache-2.0 and add the canonical licence text.
+- [x] Select MIT and add the canonical licence text.
 - [x] Replace the LCDWIKI-derived sequence with a traceable MIT implementation.
 - [x] Recheck third-party notices against the exact source tree.
 - [ ] Generate a component-level SBOM/notices before distributing binaries.
