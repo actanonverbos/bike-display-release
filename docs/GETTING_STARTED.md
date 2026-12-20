@@ -16,8 +16,8 @@ Arduino CLI is only required for the optional firmware compile.
 ## 1. Clone and inspect
 
 ```sh
-git clone https://github.com/actanonverbos/bike-display-release.git
-cd bike-display-release
+git clone https://github.com/actanonverbos/nova-gauge.git
+cd nova-gauge
 ```
 
 Check the project status before doing anything with hardware:
