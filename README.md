@@ -34,8 +34,8 @@ You need Python 3.10+ and a modern browser. No packages, accounts, vehicle or
 display board are required to view the local manual controller.
 
 ```sh
-git clone https://github.com/actanonverbos/bike-display-release.git
-cd bike-display-release
+git clone https://github.com/actanonverbos/nova-gauge.git
+cd nova-gauge
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
@@ -75,7 +75,7 @@ evidence. See the [development roadmap](docs/ROADMAP.md).
 Use GitHub’s **Watch** menu and select **Custom** to follow releases, issues and
 pull requests. Use **Star** if you only want to bookmark the project.
 
-- [Nova project site](https://scooter-display-platform.vercel.app/)
+- [Nova project site](https://nova-gauge.vercel.app/)
 - [Project roadmap](docs/ROADMAP.md)
 - [Current release boundary](docs/PUBLIC-RELEASE-CHECKLIST.md)
 - [Security and data handling](SECURITY.md)
